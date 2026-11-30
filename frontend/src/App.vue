@@ -251,9 +251,10 @@ onMounted(async () => {
             <div class="w-56">
               <GoogleAccountSelect
                 v-model="selectedOption"
-                :accounts="options"
-                :removing-email="removingAccount"
-                @remove="removeCredentials"
+                :options="options"
+                :removing-account="removingAccount"
+                @item-removed="removeCredentials"
+                @add="isAccountSetupOpen = true"
               />
             </div>
             <Button
