@@ -6,7 +6,7 @@ services:
     container_name: zimagphotos
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8280:8080"
     environment:
       - TZ=Asia/Jakarta
       - PUID=0
@@ -65,10 +65,10 @@ x-casaos:
     en_us: Google Photos NAS Backup & Scheduler
   title:
     en_us: ZimaGPhotos
-  port_map: "8080"
+  port_map: "8280"
   index: /
   scheme: http
   tips:
     before_install:
       en_us: |
-        Map your ZimaOS photo folders (e.g. /DATA/Gallery -> /photos) and open port 8080 after installation to sign in to Google Photos.
+        Map your ZimaOS photo folders (e.g. /DATA/Gallery -> /photos) and open port 8280 after installation to sign in to Google Photos.

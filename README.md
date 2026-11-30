@@ -36,7 +36,7 @@ Web UI, NAS Folder Picker, Media Preview, dan Backup Scheduler untuk **ZimaOS** 
    - `TZ=Asia/Jakarta` — sesuaikan timezone untuk jadwal cron
 4. Buka Web UI di browser:
    ```text
-   http://<IP-ZIMAOS>:8080
+   http://<IP-ZIMAOS>:8280
    ```
 5. Untuk update ke versi terbaru di kemudian hari, cukup klik **Update** di ZimaOS Dashboard.
 
