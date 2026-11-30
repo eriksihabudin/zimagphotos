@@ -223,9 +223,11 @@ onMounted(async () => {
       <header class="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div class="flex items-center gap-2.5">
-            <div class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
-              Z
-            </div>
+            <img
+              src="/icon.png"
+              alt="ZimaGPhotos"
+              class="size-8 rounded-lg shadow-sm"
+            />
             <div>
               <div class="flex items-center gap-2">
                 <h1 class="text-base font-bold leading-none">ZimaGPhotos</h1>

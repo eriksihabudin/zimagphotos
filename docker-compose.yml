@@ -65,6 +65,7 @@ x-casaos:
     en_us: Google Photos NAS Backup & Scheduler
   title:
     en_us: ZimaGPhotos
+  icon: https://raw.githubusercontent.com/eriksihabudin/zimagphotos/main/build/appicon.png
   port_map: "8280"
   index: /
   scheme: http
