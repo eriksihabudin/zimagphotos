@@ -1,15 +1,21 @@
 package main
 
 import (
-	"embed"
-
-	"app/core"
+	_ "embed"
+	"strings"
 )
 
-//go:embed build/windows/info.json
-var versionInfo embed.FS
+//go:embed VERSION
+var embeddedVersion string
 
-// getAppVersion returns the version from the embedded info.json.
+// buildVersion can be overridden at build time via:
+// -ldflags "-X main.buildVersion=1.0.0"
+var buildVersion string
+
+// getAppVersion returns the application version from buildVersion ldflag or embedded VERSION file.
 func getAppVersion() string {
-	return core.GetVersion(versionInfo)
+	if v := strings.TrimPrefix(strings.TrimSpace(buildVersion), "v"); v != "" {
+		return v
+	}
+	return strings.TrimPrefix(strings.TrimSpace(embeddedVersion), "v")
 }

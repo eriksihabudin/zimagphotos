@@ -8,16 +8,19 @@ RUN npm run build
 
 # Stage 2: Build Go Server + Embedded Frontend
 FROM golang:alpine AS go-builder
+ARG APP_VERSION=
 WORKDIR /app
 RUN apk add --no-cache git
 COPY go.mod go.sum* ./
 RUN go mod download || true
 COPY . .
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
-RUN go mod tidy && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /gotohp .
+RUN go mod tidy && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=${APP_VERSION}" -o /gotohp .
 
 # Stage 3: Minimal Alpine Runtime for ZimaOS / Docker
 FROM alpine:3.21
+ARG APP_VERSION=1.0.0
+LABEL org.opencontainers.image.version="${APP_VERSION}"
 RUN apk add --no-cache ca-certificates tzdata su-exec
 COPY --from=go-builder /gotohp /usr/local/bin/gotohp
 COPY entrypoint.sh /entrypoint.sh
