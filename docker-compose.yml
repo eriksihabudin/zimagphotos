@@ -1,0 +1,69 @@
+name: zimagphotos
+services:
+  zimagphotos:
+    build: .
+    container_name: zimagphotos
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TZ=Asia/Jakarta
+      - PUID=0
+      - PGID=0
+      - GOTOHP_CONFIG=/config/gotohp.config
+      - GOTOHP_DATA_DIR=/config
+      - GOTOHP_BROWSE_ROOTS=/photos,/media
+    volumes:
+      - /DATA/AppData/zimagphotos/config:/config
+      - /DATA/Gallery:/photos
+      - /DATA/Media:/media
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_us: Timezone for scheduled backups (e.g. Asia/Jakarta)
+        - container: PUID
+          description:
+            en_us: User ID for file permissions
+        - container: PGID
+          description:
+            en_us: Group ID for file permissions
+        - container: GOTOHP_BROWSE_ROOTS
+          description:
+            en_us: Comma-separated container paths visible in the folder picker
+      ports:
+        - container: "8080"
+          description:
+            en_us: Web UI port
+      volumes:
+        - container: /config
+          description:
+            en_us: Persistent config, credentials, schedules, and history
+        - container: /photos
+          description:
+            en_us: Primary NAS photos folder
+        - container: /media
+          description:
+            en_us: Additional NAS media folder
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: zimagphotos
+  category: Backup
+  developer: xob0t
+  author: ZimaGPhotos
+  description:
+    en_us: Google Photos Web UI & NAS Backup client (powered by gotohp) with folder picker and cron scheduler.
+  tagline:
+    en_us: Google Photos NAS Backup & Scheduler
+  title:
+    en_us: ZimaGPhotos
+  port_map: "8080"
+  index: /
+  scheme: http
+  tips:
+    before_install:
+      en_us: |
+        Map your ZimaOS photo folders (e.g. /DATA/Gallery -> /photos) and open port 8080 after installation to sign in to Google Photos.
