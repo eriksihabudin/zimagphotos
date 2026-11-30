@@ -113,6 +113,7 @@ func (s *Server) registerRoutes() {
 	// Filesystem browser
 	s.mux.HandleFunc("GET /api/fs/roots", s.handleFSRoots)
 	s.mux.HandleFunc("GET /api/fs/list", s.handleFSList)
+	s.mux.HandleFunc("GET /api/fs/preview", s.handleFSPreview)
 
 	// Backup schedules & history
 	s.mux.HandleFunc("GET /api/schedules", s.handleListSchedules)

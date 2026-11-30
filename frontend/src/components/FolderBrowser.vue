@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import {
   Folder,
   FileImage,
+  Film,
   File as FileIcon,
   ArrowUp,
   RefreshCw,
@@ -14,7 +15,13 @@ import {
   HardDrive,
   Eye,
   EyeOff,
+  Play,
 } from '@lucide/vue'
+import {
+  getMediaPreviewUrl,
+  isPreviewableImage,
+  isPreviewableVideo,
+} from '@/lib/mediaPreview'
 import { toast } from 'vue-sonner'
 
 const props = withDefaults(
@@ -46,6 +53,24 @@ const loading = ref(false)
 const showHidden = ref(false)
 const search = ref('')
 const selectedPaths = ref<string[]>([...props.initialSelected])
+const failedPreviews = ref<Set<string>>(new Set())
+const previewEntry = ref<FSEntry | null>(null)
+
+function markPreviewFailed(path: string) {
+  const next = new Set(failedPreviews.value)
+  next.add(path)
+  failedPreviews.value = next
+}
+
+function canPreviewThumb(entry: FSEntry): boolean {
+  if (!entry.isMedia || failedPreviews.value.has(entry.path)) return false
+  return isPreviewableImage(entry.name) || isPreviewableVideo(entry.name)
+}
+
+function openPreview(entry: FSEntry) {
+  if (!canPreviewThumb(entry)) return
+  previewEntry.value = entry
+}
 
 const visibleEntries = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -279,11 +304,44 @@ onMounted(() => {
 
         <div
           v-else
-          class="flex min-w-0 flex-1 cursor-pointer items-center gap-2"
+          class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5"
           @click="toggleSelect(entry.path)"
         >
+          <button
+            v-if="canPreviewThumb(entry)"
+            type="button"
+            class="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-muted/40 hover:ring-2 hover:ring-primary/50"
+            title="Click to preview"
+            @click.stop="openPreview(entry)"
+          >
+            <img
+              v-if="isPreviewableImage(entry.name)"
+              :src="getMediaPreviewUrl(entry.path, true)"
+              :alt="entry.name"
+              loading="lazy"
+              class="size-full object-cover"
+              @error="markPreviewFailed(entry.path)"
+            />
+            <template v-else-if="isPreviewableVideo(entry.name)">
+              <video
+                :src="getMediaPreviewUrl(entry.path, true)"
+                muted
+                playsinline
+                preload="metadata"
+                class="size-full object-cover"
+                @error="markPreviewFailed(entry.path)"
+              />
+              <span class="absolute inset-0 flex items-center justify-center bg-black/30">
+                <Play class="size-3.5 fill-white text-white" />
+              </span>
+            </template>
+          </button>
+          <Film
+            v-else-if="isPreviewableVideo(entry.name)"
+            class="size-4 shrink-0 text-sky-400"
+          />
           <FileImage
-            v-if="entry.isMedia"
+            v-else-if="entry.isMedia"
             class="size-4 shrink-0 text-sky-400"
           />
           <FileIcon
@@ -341,6 +399,50 @@ onMounted(() => {
       >
         {{ actionLabel }} ({{ selectedPaths.length }})
       </Button>
+    </div>
+
+    <!-- Lightbox preview modal -->
+    <div
+      v-if="previewEntry"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      @click="previewEntry = null"
+    >
+      <div
+        class="relative flex max-h-[85vh] max-w-2xl flex-col overflow-hidden rounded-xl border bg-card shadow-2xl"
+        @click.stop
+      >
+        <div class="flex items-center justify-between gap-3 border-b px-3.5 py-2.5">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium">{{ previewEntry.name }}</p>
+            <p class="text-xs text-muted-foreground">{{ formatSize(previewEntry.size) }}</p>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            class="size-7 shrink-0"
+            @click="previewEntry = null"
+          >
+            <X class="size-4" />
+          </Button>
+        </div>
+        <div class="flex items-center justify-center bg-black/40 p-2">
+          <img
+            v-if="isPreviewableImage(previewEntry.name)"
+            :src="getMediaPreviewUrl(previewEntry.path, false)"
+            :alt="previewEntry.name"
+            class="max-h-[70vh] max-w-full rounded object-contain"
+          />
+          <video
+            v-else-if="isPreviewableVideo(previewEntry.name)"
+            :src="getMediaPreviewUrl(previewEntry.path, false)"
+            controls
+            autoplay
+            playsinline
+            class="max-h-[70vh] max-w-full rounded"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
