@@ -27,7 +27,7 @@ Web UI, Folder Picker, dan Backup Scheduler untuk **ZimaOS** / **CasaOS** / Dock
 1. Setiap push ke branch `main` otomatis mem-build multi-arch Docker image (`amd64` & `arm64`) ke GitHub Container Registry: `ghcr.io/eriksihabudin/zimagphotos:latest`.
    - *Catatan*: Jika package GHCR Anda diset **Private**, jalankan `docker login ghcr.io` sekali di terminal ZimaOS (atau ubah visibilitas package GHCR menjadi **Public**).
 2. Di Dashboard ZimaOS, pilih **+ Install a customized app** → **Import**, lalu import file `docker-compose.yml` dari repo ini.
-3. Sesuaikan mapping folder foto bila perlu (default: `/DATA/Gallery:/photos` dan `/DATA/Media:/media`) serta `TZ` (default `Asia/Jakarta`).
+3. Sesuaikan mapping folder foto bila perlu (default: `/DATA/Gallery:/photos`, `/DATA/Media:/media`, dan `/DATA/Backup:/backup`) serta `TZ` (default `Asia/Jakarta`).
 4. Saat ada pembaruan di GitHub dan image baru selesai di-build, Anda bisa langsung klik **Update** di ZimaOS App Dashboard.
 
 ### Opsi 2: Build & Jalankan Manual via Terminal / SSH ZimaOS
@@ -50,7 +50,7 @@ Web UI, Folder Picker, dan Backup Scheduler untuk **ZimaOS** / **CasaOS** / Dock
 | `GOTOHP_HOST` | `0.0.0.0` | Bind address |
 | `GOTOHP_CONFIG` | `/config/gotohp.config` | Lokasi file konfigurasi & kredensial |
 | `GOTOHP_DATA_DIR` | `/config` | Lokasi `schedules.json`, `history.json`, dan temp upload |
-| `GOTOHP_BROWSE_ROOTS` | `/photos,/media` | Daftar root folder (dipisah koma) yang tampil di Folder Picker |
+| `GOTOHP_BROWSE_ROOTS` | `/photos,/media,/backup` | Daftar root folder (dipisah koma) yang tampil di Folder Picker |
 | `TZ` | `UTC` | Timezone untuk jadwal cron backup (mis. `Asia/Jakarta`) |
 | `PUID` / `PGID` | _(opsional)_ | UID/GID pemilik file di ZimaOS |
 

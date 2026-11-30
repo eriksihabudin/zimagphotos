@@ -13,11 +13,12 @@ services:
       - PGID=0
       - GOTOHP_CONFIG=/config/gotohp.config
       - GOTOHP_DATA_DIR=/config
-      - GOTOHP_BROWSE_ROOTS=/photos,/media
+      - GOTOHP_BROWSE_ROOTS=/photos,/media,/backup
     volumes:
       - /DATA/AppData/zimagphotos/config:/config
       - /DATA/Gallery:/photos
       - /DATA/Media:/media
+      - /DATA/Backup:/backup
     x-casaos:
       envs:
         - container: TZ
@@ -46,6 +47,9 @@ services:
         - container: /media
           description:
             en_us: Additional NAS media folder
+        - container: /backup
+          description:
+            en_us: Smartphone backup folder (/DATA/Backup)
 
 x-casaos:
   architectures:

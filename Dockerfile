@@ -21,13 +21,13 @@ FROM alpine:3.21
 RUN apk add --no-cache ca-certificates tzdata su-exec
 COPY --from=go-builder /gotohp /usr/local/bin/gotohp
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh && mkdir -p /config /photos /media
+RUN chmod +x /entrypoint.sh && mkdir -p /config /photos /media /backup
 
 ENV GOTOHP_HOST=0.0.0.0 \
     GOTOHP_PORT=8080 \
     GOTOHP_CONFIG=/config/gotohp.config \
     GOTOHP_DATA_DIR=/config \
-    GOTOHP_BROWSE_ROOTS=/photos,/media
+    GOTOHP_BROWSE_ROOTS=/photos,/media,/backup
 
 EXPOSE 8080
 VOLUME ["/config", "/photos"]
