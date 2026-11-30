@@ -1,7 +1,8 @@
 name: zimagphotos
 services:
   zimagphotos:
-    build: .
+    image: ghcr.io/eriksihabudin/zimagphotos:latest
+    # build: . # Uncomment to build locally instead of pulling from GHCR
     container_name: zimagphotos
     restart: unless-stopped
     ports:

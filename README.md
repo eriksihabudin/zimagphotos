@@ -20,28 +20,27 @@ Web UI, Folder Picker, dan Backup Scheduler untuk **ZimaOS** / **CasaOS** / Dock
   - Pilih folder NAS via Folder Picker, pilih akun Google, dan pilih apakah memakai Global Settings atau custom settings per-schedule
   - Tombol **Run Now**, toggle Enable/Disable, preview jadwal berikutnya, dan **Run History** persisten
 
-## Cara Install di ZimaOS
+## Cara Install & Update di ZimaOS
 
-### Opsi 1: Build & Jalankan via Terminal / SSH ZimaOS
+### Opsi 1: Custom App di Dashboard ZimaOS (Direkomendasikan — Mendukung Update)
 
-1. Salin folder project ini ke ZimaOS (misalnya ke `/DATA/AppData/gotohp-src`), lalu masuk ke foldernya:
-   ```bash
-   cd /DATA/AppData/gotohp-src
-   ```
-2. Sesuaikan volume folder foto di `docker-compose.yml` bila perlu (default: `/DATA/Gallery:/photos` dan `/DATA/Media:/media`), serta `TZ` (default `Asia/Jakarta`).
-3. Jalankan:
+1. Setiap push ke branch `main` otomatis mem-build multi-arch Docker image (`amd64` & `arm64`) ke GitHub Container Registry: `ghcr.io/eriksihabudin/zimagphotos:latest`.
+   - *Catatan*: Jika package GHCR Anda diset **Private**, jalankan `docker login ghcr.io` sekali di terminal ZimaOS (atau ubah visibilitas package GHCR menjadi **Public**).
+2. Di Dashboard ZimaOS, pilih **+ Install a customized app** → **Import**, lalu import file `docker-compose.yml` dari repo ini.
+3. Sesuaikan mapping folder foto bila perlu (default: `/DATA/Gallery:/photos` dan `/DATA/Media:/media`) serta `TZ` (default `Asia/Jakarta`).
+4. Saat ada pembaruan di GitHub dan image baru selesai di-build, Anda bisa langsung klik **Update** di ZimaOS App Dashboard.
+
+### Opsi 2: Build & Jalankan Manual via Terminal / SSH ZimaOS
+
+1. Salin atau clone folder project ini ke ZimaOS, lalu masuk ke foldernya.
+2. Uncomment `build: .` (dan hapus/comment baris `image:`) di `docker-compose.yml`, lalu jalankan:
    ```bash
    docker compose up -d --build
    ```
-4. Buka Web UI di browser:
+3. Buka Web UI di browser:
    ```
    http://<IP-ZIMAOS>:8080
    ```
-
-### Opsi 2: Custom App di Dashboard ZimaOS
-
-1. Build image terlebih dahulu di ZimaOS (`docker build -t gotohp-web:latest .`) atau push ke registry Anda.
-2. Di Dashboard ZimaOS, pilih **+ Install a customized app** → **Import**, lalu pilih `docker-compose.yml` (ubah `build: .` menjadi `image: gotohp-web:latest` jika sudah di-build).
 
 ## Environment Variables
 
